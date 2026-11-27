@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Quỳnh Anh ❤️</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+  
+  <!-- Google Fonts for Romantic Calligraphy & Clean Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gingham">
+
+  <!-- Ambient Floating Sakura Petals & Hearts -->
+  <div id="particle-container" class="particle-container" aria-hidden="true"></div>
+
+  <!-- FULLSCREEN MAIN WRAPPER -->
+  <main class="fullscreen-wrapper">
+
+    <!-- FLOATING TOP CONTROLS (Only visible inside letter view) -->
+    <header class="fullscreen-header" id="fullscreen-header">
+      <button type="button" class="action-pill-btn" id="refold-envelope-btn" title="Gấp lại phong thư">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Gấp lại phong thư 💌</span>
+      </button>
+
+      <!-- Page Switcher Tabs -->
+      <div class="header-nav-pills">
+        <button type="button" class="nav-pill active" id="pill-page-1" data-page="1">
+          💌 
+        </button>
+        <button type="button" class="nav-pill" id="pill-page-2" data-page="2">
+          📸 
+        </button>
+      </div>
+
+      <!-- Quick Sound Mute Toggle -->
+      <button type="button" class="action-pill-btn sound-btn" id="quick-mute-btn" title="Bật / Tắt âm thanh">
+        <svg id="header-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg id="header-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none;">
+          <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27l4.73 4.73H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+        <span id="sound-label">Bật nhạc</span>
+      </button>
+    </header>
+
+
+    <!-- ======================================================================
+         SCREEN 1: FULLSCREEN CLOSED ENVELOPE (Phong Thư Mở Đầu)
+         ====================================================================== -->
+    <section id="envelope-screen" class="envelope-fullscreen-container active-screen">
+
+      <!-- Scattered Romantic Stickers Across Canvas -->
+      <div class="scattered-sticker st-top-left" aria-hidden="true">
+        <img src="assets/flower-pink.png" alt="Flower" class="sticker-img die-cut-white">
+      </div>
+      <div class="scattered-sticker st-top-right" aria-hidden="true">
+        <img src="assets/flower-pink.png" alt="Flower" class="sticker-img die-cut-white flip-h">
+      </div>
+      <div class="scattered-sticker st-bottom-left" aria-hidden="true">
+        <img src="assets/flower-pink.png" alt="Flower" class="sticker-img die-cut-white rotate-45">
+      </div>
+      <div class="scattered-sticker st-bottom-right" aria-hidden="true">
+        <img src="assets/flower-pink.png" alt="Flower" class="sticker-img die-cut-white rotate-15">
+      </div>
+      <div class="scattered-sticker st-mid-left" aria-hidden="true">
+        <img src="assets/melody-heart.jpg" alt="Melody" class="sticker-img die-cut-white rotate-neg-15 melody-sm">
+      </div>
+      <div class="scattered-sticker st-bottom-mid" aria-hidden="true">
+        <img src="assets/flower-pink.png" alt="Flower" class="sticker-img die-cut-white mini-flower">
+      </div>
+
+      <!-- Center Hero Envelope Area -->
+      <div class="envelope-hero-box">
+
+        <!-- Cute White Card with My Melody on Top-Left of Envelope -->
+        <div class="envelope-sticker-melody-card" title="My Melody Card">
+          <div class="mini-white-polaroid die-cut-white">
+            <img src="assets/melody-face.jpg" alt="My Melody" class="mini-polaroid-img">
+            <span class="mini-polaroid-heart">🌸</span>
+          </div>
+        </div>
+
+        <!-- Blue Butterfly Sticker on Top-Right of Envelope -->
+        <div class="envelope-sticker-butterfly" title="Blue Butterfly">
+          <svg viewBox="0 0 60 50" class="svg-butterfly die-cut-shadow">
+            <path d="M30 25 C15 5 2 10 4 24 C5 34 18 36 30 28 Z" fill="#9ec5fe" stroke="#ffffff" stroke-width="2"/>
+            <path d="M30 28 C18 35 8 38 12 48 C16 54 28 42 30 30 Z" fill="#c2f0f7" stroke="#ffffff" stroke-width="1.5"/>
+            <path d="M30 25 C45 5 58 10 56 24 C55 34 42 36 30 28 Z" fill="#9ec5fe" stroke="#ffffff" stroke-width="2"/>
+            <path d="M30 28 C42 35 52 38 48 48 C44 54 32 42 30 30 Z" fill="#c2f0f7" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="16" cy="22" r="3" fill="#ffffff" opacity="0.8"/>
+            <circle cx="44" cy="22" r="3" fill="#ffffff" opacity="0.8"/>
+            <ellipse cx="30" cy="28" rx="2.5" ry="12" fill="#506690"/>
+            <path d="M29 18 Q22 10 18 12" stroke="#506690" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M31 18 Q38 10 42 12" stroke="#506690" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- NEW CLEAN, FLAWLESS SEAMLESS ENVELOPE (ZERO GLITCHES) -->
+        <div class="envelope-clean-card" id="envelope-interactive" role="button" tabindex="0" aria-label="Nhấn để mở thư gửi Quỳnh Anh">
+          
+          <!-- Back Interior Background -->
+          <div class="envelope-interior-bg"></div>
+
+          <!-- Letter Paper Sliding Out -->
+          <div class="envelope-letter-sheet" id="letter-peeking">
+            <div class="letter-sheet-header">
+              <span class="letter-sheet-title">Dear Quỳnh Anh,</span>
+              <span class="letter-sheet-heart">❤️</span>
+            </div>
+            <p class="letter-sheet-snippet">Hey baby, I love you more than words can say...</p>
+          </div>
+
+          <!-- Envelope Pocket Folds using Crisp Geometric Clip-Paths (Zero Gaps) -->
+          <div class="pocket-side pocket-left"></div>
+          <div class="pocket-side pocket-right"></div>
+          <div class="pocket-side pocket-bottom"></div>
+
+          <!-- Top Foldable Flap with Smooth 3D Folding -->
+          <div class="envelope-clean-flap" id="envelope-flap"></div>
+
+          <!-- Wax Seal with Embossed Gold Heart -->
+          <div class="wax-seal" id="wax-seal" title="Chạm để mở thư">
+            <div class="wax-outer-ring">
+              <div class="wax-inner-emboss">
+                <svg class="gold-heart-icon" viewBox="0 0 32 32">
+                  <path d="M16 28.5 C16 28.5 3 20 3 10.5 C3 5.5 7 2.5 11.5 2.5 C14.2 2.5 15.5 4 16 5 C16.5 4 17.8 2.5 20.5 2.5 C25 2.5 29 5.5 29 10.5 C29 20 16 28.5 16 28.5 Z" 
+                        fill="url(#goldGrad)" stroke="#c68400" stroke-width="1" />
+                  <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff5b8" />
+                      <stop offset="40%" stop-color="#f5c242" />
+                      <stop offset="80%" stop-color="#df9b10" />
+                      <stop offset="100%" stop-color="#b37300" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /envelope-clean-card -->
+
+        <!-- "For Quỳnh Anh" Title & Subtitle -->
+        <div class="envelope-caption-area" id="envelope-caption-area">
+          <h1 class="title-for-maya">For Quỳnh Anh</h1>
+          <p class="subtitle-romantic">A special letter made with endless love 💕</p>
+        </div>
+
+        <!-- Tap To Open Button -->
+        <button type="button" class="tap-to-open-btn" id="open-envelope-btn" aria-label="Tap to open letter">
+          <span class="tap-text">TAP TO OPEN</span>
+          <span class="tap-sparkle">✨</span>
+        </button>
+
+      </div><!-- /envelope-hero-box -->
+
+    </section><!-- /envelope-screen -->
+
+
+    <!-- ======================================================================
+         SCREEN 2: FULLSCREEN INSIDE VIEW (Phân trang mượt mà)
+         ====================================================================== -->
+    <section id="inside-screen" class="inside-fullscreen-container">
+
+      <!-- ==================================================================
+           PAGE 1: BỨC THƯ TÌNH CHỈNH CHU (Mở thư ra là thấy trang này đầu tiên)
+           ================================================================== -->
+      <div class="inside-page active-page" id="page-letter">
+        
+        <div class="letter-page-center-wrap">
+          
+          <article class="masterpiece-letter-card">
+            <!-- Decorative Top Washi Tape -->
+            <div class="washi-tape-top-left"></div>
+            <div class="washi-tape-top-right"></div>
+
+            <!-- Ripped Top Edge SVG -->
+            <svg class="torn-edge-svg top-edge" viewBox="0 0 500 24" preserveAspectRatio="none">
+              <path d="M0,24 Q18,6 36,18 T72,8 T108,20 T144,6 T180,18 T216,10 T252,22 T288,6 T324,18 T360,10 T396,22 T432,8 T468,18 T500,12 L500,24 Z" fill="#fffdf9"></path>
+            </svg>
+
+            <!-- Letter Body Container with Subtle Lined Paper Texture -->
+            <div class="masterpiece-letter-inner">
+              
+              <!-- Salutation: Dear Quỳnh Anh -->
+              <div class="letter-header-block">
+                <h2 class="letter-salutation-text">Dear Quỳnh Anh,</h2>
+                <span class="letter-date-stamp">Every single day & forever</span>
+              </div>
+
+              <!-- Romantic Heart & Vine Flourish -->
+              <div class="letter-flourish-divider">
+                <span class="flourish-vine left"></span>
+                <span class="flourish-heart-symbol">❦</span>
+                <span class="flourish-vine right"></span>
+              </div>
+
+              <!-- The Main Love Letter -->
+              <div class="letter-main-text">
+                <p class="letter-p letter-highlight">
+                  Hey baby, I love you more than words can say. Everything about you is perfect to me, your eyes, lips, voice, and laugh. I love every little thing about you. ❤️
+                </p>
+
+                <p class="letter-p">
+                  Từ ngày em đến bên anh, thế giới này như có thêm vạn điều rực rỡ. Mỗi nụ cười của em, từng câu chuyện nhỏ em kể, hay cả những khoảnh khắc giản dị nhất khi có em ở bên đều là những điều vô giá mà anh luôn trân quý mỗi ngày.
+                </p>
+
+                <p class="letter-p">
+                  Cảm ơn em vì đã là cô gái ngọt ngào, dịu dàng và tuyệt vời nhất của anh. Chúc cho tình yêu của chúng mình sẽ luôn ấm áp, bền chặt và cùng nhau đi qua thật nhiều kỷ niệm đẹp phía trước nhé em bé của anh!
+                </p>
+              </div>
+
+              <!-- Letter Signature Block (XÓA LEO, GIỮ SỰ NGỌT NGÀO & CON DẤU YÊU THƯƠNG) -->
+              <div class="letter-signature-area">
+                <span class="sign-closing">Anh yêu em bé nhất,</span>
+                <div class="signature-row">
+                  <span class="sign-name-handwritten">Forever & Always Yours ❤️</span>
+
+                </div>
+              </div>
+
+            </div><!-- /masterpiece-letter-inner -->
+
+            <!-- Ripped Bottom Edge SVG -->
+            <svg class="torn-edge-svg bottom-edge" viewBox="0 0 500 24" preserveAspectRatio="none">
+              <path d="M0,0 Q18,18 36,6 T72,16 T108,4 T144,18 T180,6 T216,16 T252,4 T288,18 T324,8 T360,18 T396,4 T432,16 T468,6 T500,14 L500,0 Z" fill="#fffdf9"></path>
+            </svg>
+
+            <!-- Bottom Floral Accent Sticker -->
+            <div class="letter-bottom-flower">
+              <img src="assets/flower-pink.png" alt="Blossom" class="sticker-img die-cut-white">
+            </div>
+
+          </article><!-- /masterpiece-letter-card -->
+
+          <!-- Interactive Action Buttons Row -->
+
+
+            <!-- Next Page CTA Button -->
+            <button type="button" class="switch-page-cta-btn" id="btn-go-to-memories">
+              <span></span>
+              <span class="cta-arrow-icon">➔</span>
+            </button>
+          </div>
+
+        </div><!-- /letter-page-center-wrap -->
+
+      </div><!-- /page-letter -->
+
+
+      <!-- ==================================================================
+           PAGE 2: KẾT HỢP KỶ NIỆM & KHO ẢNH VÀO 1 TRANG (Scrapbook + Album)
+           ================================================================== -->
+      <div class="inside-page" id="page-memories">
+        
+        <div class="memories-page-container">
+
+          <!-- Section Title -->
+          <div class="memories-header-banner">
+            <h2 class="memories-main-title">Từng khoảnh khắc bên em đều là những ký ức tuyệt vời nhất 💕</h2>
+            <p class="memories-sub-title"></p>
+          </div>
+
+          <!-- TOP PART: SCRAPBOOK COLLAGE (Polaroid chính, vé Bunny, Bưu thiếp, Melody) -->
+          <div class="memories-scrapbook-spread">
+            
+            <!-- Polaroid Photo of Quỳnh Anh -->
+            <div class="scrapbook-polaroid-frame">
+              <div class="washi-tape-pink polaroid-tape"></div>
+              <div class="polaroid-bow-accent">
+                <img src="assets/melody-bow.jpg" alt="Bow" class="sticker-img die-cut-white">
+              </div>
+              <div class="polaroid-butterfly-accent">
+                <svg viewBox="0 0 60 50" class="svg-butterfly-mini">
+                  <path d="M30 25 C15 5 2 10 4 24 C5 34 18 36 30 28 Z" fill="#9ec5fe" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M30 28 C18 35 8 38 12 48 C16 54 28 42 30 30 Z" fill="#c2f0f7" stroke="#ffffff" stroke-width="1.5"/>
+                  <path d="M30 25 C45 5 58 10 56 24 C55 34 42 36 30 28 Z" fill="#9ec5fe" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M30 28 C42 35 52 38 48 48 C44 54 32 42 30 30 Z" fill="#c2f0f7" stroke="#ffffff" stroke-width="1.5"/>
+                  <ellipse cx="30" cy="28" rx="2" ry="10" fill="#4d5b76"/>
+                </svg>
+              </div>
+
+              <div class="polaroid-image-box">
+                <img src="assets/857ae118-23f6-42a5-b2c7-23eb395213d4.jpg" alt="Quỳnh Anh" class="polaroid-img" id="main-polaroid-img">
+              </div>
+              <div class="polaroid-caption-text">
+                <span> ❤️</span>
+              </div>
+            </div><!-- /scrapbook-polaroid-frame -->
+
+            <!-- Side Decorations Box: Ticket + Postcard + Melody -->
+            <div class="scrapbook-side-items">
+              
+
+
+              <!-- Sanrio Melody Sticker -->
+              <div class="melody-scrapbook-sticker">
+                <img src="assets/melody-heart.jpg" alt="My Melody" class="sticker-img die-cut-white">
+              </div>
+
+            </div><!-- /scrapbook-side-items -->
+
+          </div><!-- /memories-scrapbook-spread -->
+
+          <!-- BOTTOM PART: PHOTO ALBUM CLUSTER (Bố cục 4 ảnh nghệ thuật tăng chiều dài) -->
+          <div class="memories-gallery-spread">
+            <h3 class="gallery-inner-heading">Trong mắt anh, Quỳnh Anh luôn luôn hoàn hảo</h3>
+            <p class="gallery-inner-subtitle"></p>
+            
+            <!-- Dynamic 4-Box Cluster Layout matching Image 2 with Quỳnh Anh's 4 New Photos -->
+            <div class="photo-fan-cluster">
+              
+              <!-- Box 1: Top-Left (tilted -3.5deg) -->
+              <div class="cluster-card card-1" title="Ánh Mắt Ngọt Ngào">
+                <div class="mini-tape"></div>
+                <div class="mini-photo-wrap">
+                  <img src="assets/dc04a4e7-4e8c-4739-8a42-77f224f03966.jpg" alt="Quỳnh Anh" class="gallery-thumb">
+                </div>
+                <span class="mini-photo-title"></span>
+                <span class="mini-photo-sub"></span>
+              </div>
+
+              <!-- Box 2: Bottom-Left (straight 0deg) -->
+              <div class="cluster-card card-2" title="Matcha Cùng Em">
+                <div class="mini-tape"></div>
+                <div class="mini-photo-wrap">
+                  <img src="assets/1a676fd3-8448-42d6-bbae-04e98020d791.jpg" alt="Matcha Time" class="gallery-thumb">
+                </div>
+                <span class="mini-photo-title"></span>
+                <span class="mini-photo-sub"></span>
+              </div>
+
+              <!-- Box 3: Top-Right (tilted +16deg) -->
+              <div class="cluster-card card-3" title="Nàng Thơ Váy Trắng">
+                <div class="mini-tape"></div>
+                <div class="mini-photo-wrap">
+                  <img src="assets/2bd4775c-4106-4f47-b63b-80a6d1e9f348.jpg" alt="Nàng Thơ Quỳnh Anh" class="gallery-thumb">
+                </div>
+                <span class="mini-photo-title"></span>
+                <span class="mini-photo-sub"></span>
+              </div>
+
+              <!-- Box 4: Bottom-Right (tilted +22deg) -->
+              <div class="cluster-card card-4" title="Love Quỳnh Anh">
+                <div class="mini-tape"></div>
+                <div class="mini-photo-wrap">
+                  <img src="assets/6a4f3b0e-261f-44a3-af6e-a0919dcb1c58.jpg" alt="Love Quỳnh Anh" class="gallery-thumb">
+                </div>
+                <span class="mini-photo-title"></span>
+                <span class="mini-photo-sub"></span>
+              </div>
+
+            </div><!-- /photo-fan-cluster -->
+
+            <!-- Extra Scrapbook Memories Collection (Kỷ niệm Đôi Mình) -->
+            <div class="memories-extra-collection">
+              <div class="extra-collection-header">
+                <span class="extra-deco-heart">♥</span>
+                <h4 class="extra-collection-title">Từng khoảnh khắc nhỏ bé đều là tình yêu to lớn</h4>
+                <span class="extra-deco-heart">♥</span>
+              </div>
+              <p class="extra-collection-subtitle"></p>
+
+              <div class="extra-polaroid-grid">
+                <!-- Item 1: FaceTime Night -->
+                <div class="extra-polaroid-card tilt-left" title="FaceTime Night">
+                  <div class="mini-tape"></div>
+                  <div class="extra-photo-box">
+                    <img src="assets/facetime-1.jpg" alt="FaceTime Call" class="gallery-thumb">
+                  </div>
+                  <span class="mini-photo-title">Chụt chụt</span>
+                  <span class="mini-photo-sub"></span>
+                </div>
+
+                <!-- Item 2: Nụ Cười Em Bé -->
+                <div class="extra-polaroid-card tilt-right" title="Nụ Cười Em Bé">
+                  <div class="mini-tape"></div>
+                  <div class="extra-photo-box">
+                    <img src="assets/facetime-2.jpg" alt="FaceTime Smile" class="gallery-thumb">
+                  </div>
+                  <span class="mini-photo-title">Em bé hay khóc nhè hì hì</span>
+                  <span class="mini-photo-sub">Điều ngọt ngào nhất của anh</span>
+                </div>
+
+                <!-- Item 3: Roblox Date -->
+                <div class="extra-polaroid-card tilt-left-sm" title="Roblox Date">
+                  <div class="mini-tape"></div>
+                  <div class="extra-photo-box">
+                    <img src="assets/roblox-memory.png" alt="Roblox Gaming" class="gallery-thumb">
+                  </div>
+                  <span class="mini-photo-title">Roblox Date 🎮</span>
+                  <span class="mini-photo-sub"></span>
+                </div>
+
+                <!-- Item 4: Dành Tặng Quỳnh Anh -->
+                <div class="extra-polaroid-card tilt-right-sm" title="Dành Tặng Quỳnh Anh">
+                  <div class="mini-tape"></div>
+                  <div class="extra-photo-box">
+                    <img src="assets/maya-portrait.jpg" alt="Bouquet" class="gallery-thumb">
+                  </div>
+                  <span class="mini-photo-title"></span>
+                  <span class="mini-photo-sub"></span>
+                </div>
+              </div>
+            </div><!-- /memories-extra-collection -->
+
+          </div><!-- /memories-gallery-spread -->
+
+          <!-- Bottom Navigation Back Button -->
+          <div class="memories-bottom-nav-bar">
+            <button type="button" class="switch-page-cta-btn secondary" id="btn-back-to-letter">
+              <span class="cta-arrow-icon">❮</span>
+              <span></span>
+            </button>
+          </div>
+
+        </div><!-- /memories-page-container -->
+
+      </div><!-- /page-memories -->
+
+    </section><!-- /inside-screen -->
+
+  </main><!-- /fullscreen-wrapper -->
+
+
+  <!-- ======================================================================
+       COLLAPSIBLE RIGHT-SIDE MUSIC PLAYER (Rút gọn bên phải màn hình)
+       ====================================================================== -->
+  <aside class="sidebar-music-player collapsed" id="sidebar-music-player">
+    
+    <!-- Edge Toggle Button (Mũi tên mở/đóng) -->
+    <button type="button" class="sidebar-toggle-handle" id="sidebar-music-toggle" title="Mở / Đóng trình phát nhạc">
+      <span class="toggle-arrow" id="toggle-arrow-icon">◀</span>
+      <div class="handle-mini-equalizer" id="handle-mini-equalizer">
+        <span class="eq-dot"></span>
+        <span class="eq-dot"></span>
+        <span class="eq-dot"></span>
+      </div>
+      <span class="handle-label">Nhạc ♫</span>
+    </button>
+
+    <!-- Main Music Player Drawer Card -->
+    <div class="sidebar-player-card">
+
+      <!-- Drawer Header -->
+      <div class="drawer-header-row">
+        <div class="drawer-header-title">
+          <span class="now-playing-badge">NOW PLAYING</span>
+          <h4 class="drawer-title-text">Giai Điệu Yêu Thương</h4>
+        </div>
+        <button type="button" class="drawer-close-arrow-btn" id="drawer-close-btn" title="Thu gọn sang phải">
+          <span>▶</span>
+        </button>
+      </div>
+
+      <!-- Current Track Card -->
+      <div class="apple-mini-player-box" id="apple-mini-player-box">
+        
+        <div class="player-cover-block">
+          <img src="assets/maya-portrait.jpg" alt="Cover" class="cover-art-img" id="player-album-cover">
+          <div class="cover-vinyl-ring"></div>
+        </div>
+
+        <div class="player-info-block">
+          <span class="player-song-title" id="player-song-title">Từ ngày em đến</span>
+          <span class="player-artist-name" id="player-song-artist">Da LAB</span>
+          
+          <div class="player-soundwaves-row" id="player-soundwaves">
+            <span class="wave-bar bar-1"></span>
+            <span class="wave-bar bar-2"></span>
+            <span class="wave-bar bar-3"></span>
+            <span class="wave-bar bar-4"></span>
+          </div>
+        </div>
+
+      </div><!-- /apple-mini-player-box -->
+
+      <!-- Interactive Progress Scrubber -->
+      <div class="player-scrubber-section">
+        <div class="scrubber-bar" id="player-progress-container">
+          <div class="scrubber-fill" id="player-progress-fill"></div>
+          <div class="scrubber-thumb" id="player-progress-thumb"></div>
+        </div>
+        <div class="scrubber-time-row">
+          <span class="time-text" id="time-current">0:00</span>
+          <span class="time-text" id="time-remaining">-3:47</span>
+        </div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="player-controls-cluster">
+        <!-- Prev -->
+        <button type="button" class="music-ctrl-btn" id="ctrl-prev-btn" title="Bài trước">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+
+        <!-- Main Play/Pause -->
+        <button type="button" class="music-play-pause-btn" id="ctrl-play-pause-btn" title="Phát / Tạm dừng">
+          <svg id="icon-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:none;">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
+
+        <!-- Next -->
+        <button type="button" class="music-ctrl-btn" id="ctrl-next-btn" title="Bài tiếp theo">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Volume Bar -->
+      <div class="player-volume-row">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="vol-icon">
+          <path d="M3 9v6h4l5 5V4L7 9H3z"/>
+        </svg>
+        <input type="range" class="volume-slider" id="volume-slider" min="0" max="1" step="0.05" value="0.9">
+      </div>
+
+      <!-- QUEUE LIST SECTION (Hàng Đợi Nhạc) -->
+      <div class="sidebar-queue-block">
+        <div class="queue-heading-row">
+          <span class="queue-label">DANH SÁCH HÀNG ĐỢI</span>
+          <span class="queue-count-pill" id="queue-count-pill">3 bài</span>
+        </div>
+
+        <div class="queue-items-container" id="sidebar-queue-list">
+          <!-- Dynamically populated:
+               1. Từ ngày em đến
+               2. in love
+               3. và thế giới đã mất đi một người cô đơn
+               4. Để dành cho em
+          -->
+        </div>
+      </div>
+
+      <!-- Apple Music Footer Note -->
+      <div class="sidebar-player-footer">
+        <span class="footer-apple-text">Listen on Apple Music</span>
+        <span class="footer-apple-sub">Made with love for Quỳnh Anh 💕</span>
+      </div>
+
+    </div><!-- /sidebar-player-card -->
+
+  </aside><!-- /sidebar-music-player -->
+
+  <!-- Native HTML5 Audio -->
+  <audio id="bg-audio" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
