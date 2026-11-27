@@ -34,12 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
       file: "assets/the-gioi-da-mat-di-mot-nguoi-co-don.mp3",
       cover: "assets/facetime-1.jpg"
     },
-    {
-      title: "Để dành cho em",
-      artist: "Hoàng Dũng",
-      file: "assets/de-danh-cho-em.mp3",
-      cover: "assets/facetime-2.jpg"
-    }
+
   ];
 
   let currentTrackIndex = 0;

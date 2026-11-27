@@ -32,12 +32,13 @@
 
       <!-- Page Switcher Tabs -->
       <div class="header-nav-pills">
-        <button type="button" class="nav-pill active" id="pill-page-1" data-page="1">
+        <button type="button" class="nav-pill active" id="pill-page-1" data-page="1" title="Trang 1: Bức Thư">
           💌 
         </button>
-        <button type="button" class="nav-pill" id="pill-page-2" data-page="2">
+        <button type="button" class="nav-pill" id="pill-page-2" data-page="2" title="Trang 2: Kỷ Niệm">
           📸 
         </button>
+
       </div>
 
       <!-- Quick Sound Mute Toggle -->
@@ -415,12 +416,16 @@
 
           </div><!-- /memories-gallery-spread -->
 
-          <!-- Bottom Navigation Back Button -->
+          <!-- Bottom Navigation Bar: Mũi tên qua trái (Bức Thư) & Mũi tên qua phải (Món quà gift.html) -->
           <div class="memories-bottom-nav-bar">
-            <button type="button" class="switch-page-cta-btn secondary" id="btn-back-to-letter">
+            <button type="button" class="switch-page-cta-btn secondary" id="btn-back-to-letter" title="Quay lại đọc thư 💌" aria-label="Quay lại đọc thư">
               <span class="cta-arrow-icon">❮</span>
               <span></span>
             </button>
+            <a href="gift.html" class="switch-page-cta-btn secondary" id="btn-next-to-gift" title="Mở hộp quà bí mật 🎁" aria-label="Chuyển sang trang món quà">
+              <span class="cta-arrow-icon">❯</span>
+              <span></span>
+            </a>
           </div>
 
         </div><!-- /memories-page-container -->

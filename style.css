@@ -558,6 +558,10 @@ html, body {
   color: #5d2532;
   cursor: pointer;
   transition: all 0.25s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-pill:hover {
@@ -834,10 +838,12 @@ html, body {
   font-weight: 700;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   box-shadow: 0 6px 20px rgba(255, 77, 109, 0.32);
   cursor: pointer;
   transition: all 0.25s ease;
+  text-decoration: none;
 }
 
 .switch-page-cta-btn:hover {
@@ -864,10 +870,11 @@ html, body {
   transition: transform 0.25s ease;
 }
 
-.switch-page-cta-btn:hover .cta-arrow-icon {
+.switch-page-cta-btn:hover .cta-arrow-icon,
+#btn-next-to-gift:hover .cta-arrow-icon {
   transform: translateX(4px);
 }
-.switch-page-cta-btn.secondary:hover .cta-arrow-icon {
+#btn-back-to-letter:hover .cta-arrow-icon {
   transform: translateX(-4px);
 }
 
@@ -1297,7 +1304,9 @@ html, body {
 .memories-bottom-nav-bar {
   display: flex;
   justify-content: center;
-  margin-top: 10px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
 }
 
 

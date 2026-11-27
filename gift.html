@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anh yêu Quỳnh Anh</title>
+  <meta name="description" content="gửi Quỳnh Anh">
+
+  <!-- Open Graph / Discord / Social Embeds -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy Birthday">
+  <meta property="og:description" content="gửi Quỳnh Anh">
+  <meta property="og:site_name" content="Happy Birthday">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Happy Birthday">
+  <meta name="twitter:description" content="gửi Quỳnh Anh">
+
+  <!-- Google Fonts: Baloo 2, Comfortaa, Nunito, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@600;700&family=Comfortaa:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Nunito"', '"Comfortaa"', 'sans-serif'],
+            cute: ['"Baloo 2"', '"Comfortaa"', 'cursive', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+            vibes: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    ::selection {
+      background: #4b5563;
+      color: #fff1cc;
+    }
+
+    body {
+      background-color: #fff1cc;
+      color: #4b5563;
+      font-family: 'Nunito', 'Comfortaa', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glass Panels */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(168, 153, 115, 0.2);
+      box-shadow: 0 16px 36px -8px rgba(100, 90, 70, 0.08), 0 4px 12px -2px rgba(100, 90, 70, 0.04);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(168, 153, 115, 0.22);
+      box-shadow: 0 8px 20px -4px rgba(100, 90, 70, 0.06);
+    }
+
+    /* Bubbly Button */
+    .btn-black {
+      background: #374151;
+      color: #fff1cc;
+      box-shadow: 0 10px 25px -4px rgba(55, 65, 81, 0.28);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-black:hover {
+      background: #1f2937;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 32px -4px rgba(31, 41, 55, 0.35);
+    }
+    .btn-black:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Gift Box Animations */
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.2deg); }
+    }
+    .animate-gift-float {
+      animation: floatGift 3.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.08); opacity: 0.85; }
+    }
+    .animate-glow-pulse {
+      animation: pulseGlow 2.5s ease-in-out infinite;
+    }
+
+    /* Lid opening */
+    .gift-lid {
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+      transform-origin: top center;
+    }
+    .gift-opened .gift-lid {
+      transform: translateY(-65px) rotate(-14deg) scale(0.95);
+      opacity: 0.3;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fff1cc;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6caa7;
+      border-radius: 6px;
+    }
+
+    /* Reason cards styling */
+    .reason-card {
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reason-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -4px rgba(244, 63, 94, 0.16);
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    .reason-card.is-read {
+      background: rgba(255, 241, 242, 0.85);
+      border-color: rgba(254, 205, 211, 0.9);
+    }
+    .reason-highlight {
+      animation: highlightPulse 2s cubic-bezier(0.16, 1, 0.3, 1);
+      border-color: #f43f5e !important;
+      background: #fff1f2 !important;
+    }
+    @keyframes highlightPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.6); }
+      35% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.3); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .category-btn.active-cat {
+      background: #f43f5e !important;
+      color: #ffffff !important;
+      border-color: #f43f5e !important;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.35);
+    }
+  
+    /* Reason Appearance Animation */
+    @keyframes reasonSlideIn {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+        background-color: rgba(254, 205, 211, 0.75);
+      }
+      40% {
+        opacity: 1;
+        transform: translateY(-1px);
+        background-color: rgba(254, 226, 226, 0.4);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+        background-color: transparent;
+      }
+    }
+    .reason-entering {
+      animation: reasonSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Disk spin for music */
+    @keyframes diskSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .drawer-disk-spin {
+      animation: diskSpin 3.5s linear infinite;
+    }
+    .drawer-disk-paused {
+      animation-play-state: paused;
+    }
+
+    /* Left Music Drawer */
+    #music-drawer {
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #music-drawer.drawer-open {
+      transform: translateX(0);
+    }
+    #music-drawer-backdrop.backdrop-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  
+  
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-zinc-700 selection:text-amber-100">
+
+  <!-- Background Ambient Sparkle Dots -->
+  <div class="fixed inset-0 pointer-events-none opacity-40 select-none z-0">
+    <div class="absolute top-12 left-10 text-xl animate-bounce">✨</div>
+    <div class="absolute top-1/4 right-12 text-2xl animate-pulse">🌸</div>
+    <div class="absolute top-1/2 left-8 text-xl animate-spin">🌟</div>
+    <div class="absolute bottom-20 right-16 text-2xl animate-bounce">💖</div>
+    <div class="absolute bottom-1/3 left-1/4 text-lg animate-pulse">🎈</div>
+  </div>
+
+  <!-- ======================== TOP NAVIGATION BAR ======================== -->
+  <header class="sticky top-0 z-40 px-4 sm:px-8 py-3.5 backdrop-blur-md bg-[#fff1cc]/80 border-b border-stone-300/60">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      
+      <!-- Back Link Button -->
+      <a href="index.html" class="glass-pill px-4 py-2 rounded-full font-cute font-bold text-xs sm:text-sm text-zinc-700 hover:text-zinc-900 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 shadow-sm group">
+        <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        <span>Về trang chủ</span>
+      </a>
+
+      <!-- Recipient Badge -->
+      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-amber-300/80 shadow-sm text-xs font-cute font-bold text-amber-900">
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        <span>Dành cho: <strong>Quỳnh Anh</strong> 🎀</span>
+      </div>
+
+      <!-- Confetti Trigger -->
+      <button onclick="triggerGiftConfetti()" class="glass-pill px-3.5 py-2 rounded-full font-cute font-bold text-xs sm:text-sm text-zinc-700 hover:text-zinc-900 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 shadow-sm" title="Bắn pháo hoa">
+        <span>✨</span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ======================== MAIN CONTENT ======================== -->
+  <main class="relative z-10 flex-1 py-10 px-4 sm:px-6 max-w-4xl mx-auto w-full">
+    
+    <!-- Title and Subtitle -->
+    <div class="text-center mb-10">
+
+      <h1 class="font-cute text-3xl sm:text-5xl font-extrabold text-zinc-800 tracking-tight mb-3">
+        Chiếc Hộp Bí Mật <span class="bg-gradient-to-r from-rose-600 via-amber-600 to-rose-600 bg-clip-text text-transparent"></span>
+      </h1>
+      <p class="font-cute text-zinc-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+       
+      </p>
+    </div>
+
+    <!-- ======================== INTERACTIVE GIFT BOX ======================== -->
+    <div id="unboxing-container" class="relative max-w-md mx-auto mb-14 text-center">
+      
+      <!-- Pulsing Glow Ring behind the Box -->
+      <div class="absolute inset-0 -m-8 rounded-full bg-gradient-to-r from-amber-300/30 via-rose-300/30 to-amber-300/30 blur-2xl animate-glow-pulse pointer-events-none"></div>
+
+      <!-- The 3D-styled Gift Box -->
+      <div id="gift-box-interactive" onclick="openGiftBox()"
+        class="relative inline-block cursor-pointer group select-none animate-gift-float transition-all duration-300">
+        
+        <!-- Hover Hint Tooltip Badge -->
+
+
+        <svg class="w-64 h-64 sm:w-72 sm:h-72 filter drop-shadow-2xl mx-auto" viewBox="0 0 260 260" fill="none">
+          
+          <!-- Box Base (Lower body) -->
+          <rect x="50" y="110" width="160" height="120" rx="14" fill="#f43f5e" />
+          <rect x="50" y="110" width="160" height="120" rx="14" fill="url(#giftBodyGrad)" />
+          
+          <!-- Vertical Ribbon on Body -->
+          <rect x="118" y="110" width="24" height="120" fill="#fbbf24" />
+          <rect x="118" y="110" width="24" height="120" fill="url(#ribbonGrad)" />
+          
+          <!-- Horizontal Ribbon on Body -->
+          <rect x="50" y="158" width="160" height="24" fill="#fbbf24" />
+          <rect x="50" y="158" width="160" height="24" fill="url(#ribbonGrad)" />
+
+          <!-- Golden Corner Studs -->
+          <circle cx="62" cy="122" r="3.5" fill="#fde68a" />
+          <circle cx="198" cy="122" r="3.5" fill="#fde68a" />
+          <circle cx="62" cy="218" r="3.5" fill="#fde68a" />
+          <circle cx="198" cy="218" r="3.5" fill="#fde68a" />
+
+          <!-- Gift Box Lid (Moves on open) -->
+          <g id="svg-gift-lid" class="gift-lid">
+            <!-- Lid shadow on box -->
+            <rect x="42" y="104" width="176" height="8" rx="3" fill="#000" opacity="0.2" />
+            <!-- Lid rectangle -->
+            <rect x="42" y="86" width="176" height="28" rx="8" fill="#e11d48" />
+            <rect x="42" y="86" width="176" height="28" rx="8" fill="url(#lidGrad)" />
+            <!-- Lid Ribbon -->
+            <rect x="118" y="86" width="24" height="28" fill="#f59e0b" />
+            
+            <!-- Ribbon Bow (Two loops and center knot) -->
+            <!-- Left Loop -->
+            <path d="M130 86 C105 50, 70 60, 95 86 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+            <path d="M126 84 C108 62, 85 70, 102 85 Z" fill="#fef08a" opacity="0.8" />
+            <!-- Right Loop -->
+            <path d="M130 86 C155 50, 190 60, 165 86 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+            <path d="M134 84 C152 62, 175 70, 158 85 Z" fill="#fef08a" opacity="0.8" />
+            <!-- Center Knot -->
+            <ellipse cx="130" cy="86" rx="10" ry="8" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+            <!-- Ribbon Tails dangling -->
+            <path d="M125 90 Q110 120 100 135 Q108 135 118 122 Q128 105 128 92 Z" fill="#fbbf24" />
+            <path d="M135 90 Q150 120 160 135 Q152 135 142 122 Q132 105 132 92 Z" fill="#fbbf24" />
+          </g>
+
+          <defs>
+            <linearGradient id="giftBodyGrad" x1="50" y1="110" x2="210" y2="230" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fb7185" stop-opacity="0.2" />
+              <stop offset="1" stop-color="#881337" stop-opacity="0.4" />
+            </linearGradient>
+            <linearGradient id="lidGrad" x1="42" y1="86" x2="218" y2="114" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fda4af" stop-opacity="0.3" />
+              <stop offset="1" stop-color="#9f1239" stop-opacity="0.5" />
+            </linearGradient>
+            <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#fef08a" />
+              <stop offset="0.5" stop-color="#f59e0b" />
+              <stop offset="1" stop-color="#d97706" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+      </div>
+
+    </div>
+
+    <!-- ======================== REVEALED TREASURES CONTAINER ======================== -->
+        <!-- ======================== REVEALED TREASURES CONTAINER ======================== -->
+    <div id="revealed-treasures" class="hidden transition-all duration-700 opacity-0 translate-y-8 max-w-3xl mx-auto">
+      
+      <!-- ======================== 100 REASONS WHY I LOVE YOU (CANVA / TIKTOK TYPEWRITER STYLE) ======================== -->
+      <div id="reasons-love-card" class="rounded-[2.5rem] p-4 sm:p-8 bg-gradient-to-b from-[#fce7f3]/70 via-[#fff1f2]/80 to-[#fdf2f8]/60 border border-rose-200 shadow-2xl relative overflow-hidden">
+        
+        <!-- ======================== TOP-RIGHT YELLOW STARBURST ======================== -->
+        <div class="absolute -top-10 -right-10 sm:-top-14 sm:-right-14 z-0 pointer-events-none select-none">
+          <svg viewBox="-100 -100 200 200" class="w-48 h-48 sm:w-64 sm:h-64 drop-shadow-sm rotate-12">
+            <polygon points="0,-95 12,-54 41,-86 34,-43 74,-59 50,-24 93,-21 55,0 93,21 50,24 74,59 34,43 41,86 12,54 0,95 -12,54 -41,86 -34,43 -74,59 -50,24 -93,21 -55,0 -93,-21 -50,-24 -74,-59 -34,-43 -41,-86 -12,-54" fill="#fef08a" opacity="0.9" />
+          </svg>
+        </div>
+
+        <!-- ======================== PLUMERIA SVG DEFINITION TEMPLATE ======================== -->
+        <svg class="hidden">
+          <defs>
+            <linearGradient id="plumGradMain" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="25%" stop-color="#fef08a" />
+              <stop offset="60%" stop-color="#ffffff" />
+              <stop offset="85%" stop-color="#fbcfe8" />
+              <stop offset="100%" stop-color="#f472b6" />
+            </linearGradient>
+            <radialGradient id="plumCoreMain">
+              <stop offset="0%" stop-color="#d97706" />
+              <stop offset="45%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+            </radialGradient>
+            <g id="plumeria-symbol">
+              <path d="M 0,0 C -15,-18 -22,-38 -6,-48 C 12,-52 24,-32 10,-12 Z" fill="url(#plumGradMain)" />
+              <path d="M 0,0 C -15,-18 -22,-38 -6,-48 C 12,-52 24,-32 10,-12 Z" transform="rotate(72)" fill="url(#plumGradMain)" />
+              <path d="M 0,0 C -15,-18 -22,-38 -6,-48 C 12,-52 24,-32 10,-12 Z" transform="rotate(144)" fill="url(#plumGradMain)" />
+              <path d="M 0,0 C -15,-18 -22,-38 -6,-48 C 12,-52 24,-32 10,-12 Z" transform="rotate(216)" fill="url(#plumGradMain)" />
+              <path d="M 0,0 C -15,-18 -22,-38 -6,-48 C 12,-52 24,-32 10,-12 Z" transform="rotate(288)" fill="url(#plumGradMain)" />
+              <circle cx="0" cy="0" r="14" fill="url(#plumCoreMain)" />
+            </g>
+          </defs>
+        </svg>
+
+        <!-- ======================== PLUMERIA 1: TOP-RIGHT OVER STARBURST ======================== -->
+        <div class="absolute -top-3 -right-2 sm:-top-5 sm:-right-4 z-20 pointer-events-none drop-shadow-xl rotate-12">
+          <svg viewBox="-60 -60 120 120" class="w-24 h-24 sm:w-32 sm:h-32">
+            <use href="#plumeria-symbol" />
+          </svg>
+        </div>
+
+        <!-- ======================== TOP BANNER & MUSIC BUTTON ======================== -->
+        <div class="relative z-10 text-center pt-2 pb-4 max-w-xl mx-auto">
+          
+          <!-- Music Play/Pause Quick Pill Button & Text -->
+          <div class="flex items-center justify-center mb-2">
+            <button id="music-quick-btn" onclick="togglePlayMusic()" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/95 hover:bg-white text-rose-600 border border-rose-200/90 shadow-sm hover:shadow-md transition-all duration-200 hover:scale-[1.02] active:scale-95 cursor-pointer group select-none" title="Nhấn để phát hoặc tạm dừng nhạc 'Để Dành Cho Em'">
+              <span id="music-circle-btn" class="w-8 h-8 rounded-full bg-rose-500 group-hover:bg-rose-600 text-white shadow-sm flex items-center justify-center transition-transform group-hover:scale-105">
+                <span id="music-circle-icon" class="text-xs font-bold ml-0.5">▶</span>
+              </span>
+              <span id="music-status-text" class="text-[11px] sm:text-xs font-cute font-extrabold tracking-wider uppercase text-rose-600 group-hover:text-rose-700">
+                CHẠM ĐỂ BẬT NHẠC
+              </span>
+              <span id="music-pulse-indicator" class="hidden text-xs">🎵</span>
+            </button>
+          </div>
+
+          <!-- Stylized Title: 100 LÝ DO -->
+          <div class="font-serif uppercase text-rose-500 font-extrabold tracking-[0.25em] text-lg sm:text-2xl drop-shadow-sm select-none">
+            100 LÝ DO
+          </div>
+
+          <!-- Calligraphy Cursive 'Anh Yêu Em' -->
+          <div class="font-vibes text-6xl sm:text-8xl text-white font-normal -my-3 sm:-my-6 drop-shadow-[0_4px_16px_rgba(244,63,94,0.4)] select-none">
+            Anh Yêu Em
+          </div>
+
+          <!-- Dedication Pill -->
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full bg-white/90 border border-rose-200 text-rose-600 text-xs font-cute font-bold shadow-sm select-none mt-1">
+            <span>🌸</span> Dành riêng cho <strong class="card-recipient-name">Quỳnh Anh</strong> <span>🌸</span>
+          </div>
+
+        </div>
+
+        <!-- ======================== THE WHITE PAPER DOCUMENT SHEET ======================== -->
+        <div class="relative max-w-2xl mx-auto z-10">
+          
+          <!-- PLUMERIA 2: Left Edge of Paper -->
+          <div class="absolute top-24 -left-5 sm:-left-8 z-30 pointer-events-none drop-shadow-lg -rotate-12">
+            <svg viewBox="-60 -60 120 120" class="w-16 h-16 sm:w-22 sm:h-22">
+              <use href="#plumeria-symbol" />
+            </svg>
+          </div>
+
+          <!-- PLUMERIA 3: Right Edge of Paper -->
+          <div class="absolute top-64 -right-5 sm:-right-8 z-30 pointer-events-none drop-shadow-lg rotate-45">
+            <svg viewBox="-60 -60 120 120" class="w-18 h-18 sm:w-24 sm:h-24">
+              <use href="#plumeria-symbol" />
+            </svg>
+          </div>
+
+          <!-- PAPER SHEET CONTAINER -->
+          <div class="bg-white/95 rounded-3xl border border-rose-200/80 shadow-2xl p-5 sm:p-8 relative overflow-hidden backdrop-blur-sm">
+            
+            <!-- Flow Container (100 Reasons stream directly down the main page without inner scroll box) -->
+            <div id="reasons-paper-flow" class="space-y-3 pt-2">
+              <!-- Dynamically populated line-by-line via JS -->
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ======================== BACKGROUND MUSIC AUDIO ======================== -->
+  <audio id="bg-audio" preload="auto" loop autoplay>
+    <source src="assets/de-danh-cho-em.mp3" type="audio/mpeg">
+  </audio>
+</main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="relative z-10 py-10 px-4 text-center border-t border-stone-300/70 bg-[#fcedbe]/70 font-cute mt-12">
+    <div class="max-w-xl mx-auto space-y-4">
+      
+      <p class="text-sm font-bold text-zinc-700">
+        
+      </p>
+
+      <div class="flex items-center justify-center gap-4 text-xs font-bold text-zinc-600">
+        <a href="index.html" class="hover:text-zinc-900 underline underline-offset-4"></a>
+        <span>•</span>
+        <button onclick="triggerGiftConfetti()" class="hover:text-zinc-900"></button>
+      </div>
+
+      <div class="text-[10px] text-zinc-400 font-sans">
+      
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ======================== JAVASCRIPT ======================== -->
+  <script>
+    let isBoxOpened = false;
+    let audioCtx = null;
+    let currentLang = 'vi'; // Default English matching the Canva / TikTok template!
+
+    // Load recipient name with fallback to 'Quỳnh Anh'
+    function loadRecipientName() {
+      const saved = localStorage.getItem('luxury_birthday_recipient_name');
+      const name = saved && saved.trim() ? saved.trim() : 'Quỳnh Anh';
+
+      const navEl = document.getElementById('nav-recipient-name');
+      const titleEl = document.getElementById('title-recipient-name');
+      const allRecipientEls = document.querySelectorAll('.card-recipient-name');
+
+      if (navEl) navEl.textContent = name;
+      if (titleEl) titleEl.textContent = name;
+      allRecipientEls.forEach(el => el.textContent = name);
+    }
+
+    // Audio chime bell using Web Audio API
+    function playChime(freq, duration = 0.35, vol = 0.12) {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) audioCtx = new AudioContext();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        if (!audioCtx) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        const now = audioCtx.currentTime;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      } catch (e) {
+        console.warn('Audio chime error:', e);
+      }
+    }
+
+    function playFanfareChime() {}
+    function playMelodicChime(id) {}
+
+    // ========================================================
+    // PLAYLIST & BACKGROUND MUSIC ENGINE
+    // ========================================================
+    const tracks = [
+      {
+        id: 0,
+        title: 'Để Dành Cho Em',
+        artist: 'Dangrangto',
+        coverText: '🎵',
+        coverBg: '#f43f5e',
+        durationSec: 220,
+        durationStr: '03:40',
+        audioUrl: 'assets/de-danh-cho-em.mp3'
+      },
+      {
+        id: 1,
+        title: 'Từ Ngày Em Đến',
+        artist: 'Da LAB',
+        coverText: '🌸',
+        coverBg: '#e11d48',
+        durationSec: 270,
+        durationStr: '04:30',
+        audioUrl: 'assets/tu-ngay-em-den.mp3'
+      },
+      {
+        id: 2,
+        title: 'In Love',
+        artist: 'Low G x JustaTee',
+        coverText: '⚡',
+        coverBg: '#6366f1',
+        durationSec: 201,
+        durationStr: '03:21',
+        audioUrl: 'assets/in-love.mp3'
+      },
+      {
+        id: 3,
+        title: 'Thế Giới Đã Mất Đi Một Người Cô Đơn',
+        artist: 'marzuz x Onionn',
+        coverText: '✨',
+        coverBg: '#8b5cf6',
+        durationSec: 201,
+        durationStr: '03:21',
+        audioUrl: 'assets/the-gioi-da-mat-di-mot-nguoi-co-don.mp3'
+      }
+    ];
+
+    let currentTrackIdx = 0;
+    let isMusicPlaying = false;
+    const audioElement = document.getElementById('bg-audio');
+
+    function renderDrawerPlaylist() {
+      const container = document.getElementById('drawer-tracklist');
+      if (!container) return;
+      container.innerHTML = tracks.map((t, idx) => {
+        const isActive = idx === currentTrackIdx;
+        return (
+          '<div onclick="selectDrawerTrack(' + idx + ')" ' +
+          'class="flex items-center justify-between p-2.5 rounded-2xl cursor-pointer transition-all duration-200 ' + (isActive ? 'bg-rose-950/70 border border-rose-500/50 text-white' : 'bg-zinc-800/40 hover:bg-zinc-800/80 text-zinc-300 border border-transparent') + '">' +
+            '<div class="flex items-center gap-2.5 overflow-hidden">' +
+              '<div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0" style="background-color: ' + t.coverBg + '">' +
+                t.coverText +
+              '</div>' +
+              '<div class="min-w-0">' +
+                '<div class="text-xs font-bold truncate font-cute ' + (isActive ? 'text-rose-300' : 'text-zinc-200') + '">' + t.title + '</div>' +
+                '<div class="text-[10px] text-zinc-400 truncate font-cute">' + t.artist + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-[10px] font-mono text-zinc-400 shrink-0">' + t.durationStr + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function toggleMusicDrawer(force) {
+      const drawer = document.getElementById('music-drawer');
+      const backdrop = document.getElementById('music-drawer-backdrop');
+      if (!drawer || !backdrop) return;
+      const isOpen = drawer.classList.contains('drawer-open');
+      const shouldOpen = force !== undefined ? force : !isOpen;
+
+      if (shouldOpen) {
+        drawer.classList.add('drawer-open');
+        backdrop.classList.add('backdrop-open');
+      } else {
+        drawer.classList.remove('drawer-open');
+        backdrop.classList.remove('backdrop-open');
+      }
+    }
+
+    function selectDrawerTrack(idx) {
+      currentTrackIdx = idx;
+      const track = tracks[idx];
+      if (audioElement) {
+        audioElement.src = track.audioUrl;
+        audioElement.currentTime = 0;
+        audioElement.play().then(() => {
+          isMusicPlaying = true;
+          updateMusicUI();
+        }).catch(e => console.log('Audio play note:', e));
+      }
+      renderDrawerPlaylist();
+    }
+
+    function toggleStationPlay() {
+      if (!audioElement) {
+        audioElement = document.getElementById('bg-audio');
+      }
+      if (!audioElement) return;
+      if (audioElement.paused) {
+        audioElement.play().then(() => {
+          isMusicPlaying = true;
+          updateMusicUI();
+        }).catch(e => console.log('Audio error:', e));
+      } else {
+        audioElement.pause();
+        isMusicPlaying = false;
+        updateMusicUI();
+      }
+    }
+
+    function togglePlayMusic() {
+      toggleStationPlay();
+    }
+
+    function nextStationTrack() {
+      currentTrackIdx = (currentTrackIdx + 1) % tracks.length;
+      selectDrawerTrack(currentTrackIdx);
+    }
+
+    function prevStationTrack() {
+      currentTrackIdx = (currentTrackIdx - 1 + tracks.length) % tracks.length;
+      selectDrawerTrack(currentTrackIdx);
+    }
+
+    function onDrawerVolumeChange(e) {
+      const vol = parseFloat(e.target.value);
+      if (audioElement) audioElement.volume = vol;
+    }
+
+    function seekStationTrack(e) {
+      if (!audioElement || isNaN(audioElement.duration)) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = Math.max(0, Math.min(1, clickX / rect.width));
+      audioElement.currentTime = pct * audioElement.duration;
+    }
+
+    function updateMusicUI() {
+      const circleIcon = document.getElementById('music-circle-icon');
+      const statusText = document.getElementById('music-status-text');
+      const pulseIndicator = document.getElementById('music-pulse-indicator');
+      const quickBtn = document.getElementById('music-quick-btn');
+
+      if (isMusicPlaying) {
+        if (circleIcon) {
+          circleIcon.textContent = '⏸';
+          circleIcon.classList.remove('ml-0.5');
+        }
+        if (statusText) {
+          statusText.textContent = 'CHẠM ĐỂ TẠM DỪNG • ĐỂ DÀNH CHO EM';
+        }
+        if (pulseIndicator) pulseIndicator.classList.remove('hidden');
+        if (quickBtn) quickBtn.classList.add('ring-2', 'ring-rose-300', 'bg-rose-50/90');
+      } else {
+        if (circleIcon) {
+          circleIcon.textContent = '▶';
+          circleIcon.classList.add('ml-0.5');
+        }
+        if (statusText) {
+          statusText.textContent = 'CHẠM ĐỂ BẬT NHẠC • ĐỂ DÀNH CHO EM';
+        }
+        if (pulseIndicator) pulseIndicator.classList.add('hidden');
+        if (quickBtn) quickBtn.classList.remove('ring-2', 'ring-rose-300', 'bg-rose-50/90');
+      }
+    }
+
+    function tryPlayBackgroundMusic() {
+      if (!audioElement) {
+        audioElement = document.getElementById('bg-audio');
+      }
+      if (!audioElement) return;
+
+      audioElement.volume = 0.35;
+      const playPromise = audioElement.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isMusicPlaying = true;
+          updateMusicUI();
+        }).catch(err => {
+          console.log('Autoplay waiting for first user interaction gesture:', err);
+          const onFirstInteraction = () => {
+            if (audioElement && audioElement.paused) {
+              audioElement.play().then(() => {
+                isMusicPlaying = true;
+                updateMusicUI();
+              }).catch(() => {});
+            }
+            ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(e => {
+              document.removeEventListener(e, onFirstInteraction);
+            });
+          };
+          ['click', 'touchstart', 'pointerdown', 'keydown'].forEach(e => {
+            document.addEventListener(e, onFirstInteraction, { once: true, passive: true });
+          });
+        });
+      }
+    }
+
+    if (audioElement) {
+      audioElement.volume = 0.35;
+      audioElement.onplay = function() {
+        isMusicPlaying = true;
+        updateMusicUI();
+      };
+      audioElement.onpause = function() {
+        isMusicPlaying = false;
+        updateMusicUI();
+      };
+      audioElement.ontimeupdate = function() {
+        const curEl = document.getElementById('station-time-cur');
+        const totalEl = document.getElementById('station-time-total');
+        const barEl = document.getElementById('station-progress-bar');
+        if (!isNaN(audioElement.duration) && audioElement.duration > 0) {
+          const cur = audioElement.currentTime;
+          const total = audioElement.duration;
+          const pct = (cur / total) * 100;
+          if (barEl) barEl.style.width = pct + '%';
+          if (curEl) {
+            const m = Math.floor(cur / 60);
+            const s = Math.floor(cur % 60);
+            curEl.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+          }
+          if (totalEl) {
+            const tm = Math.floor(total / 60);
+            const ts = Math.floor(total % 60);
+            totalEl.textContent = (tm < 10 ? '0' : '') + tm + ':' + (ts < 10 ? '0' : '') + ts;
+          }
+        }
+      };
+      audioElement.onended = function() {
+        nextStationTrack();
+      };
+    }
+
+    // ========================================================
+    // 100 REASONS WHY I LOVE YOU DATABASE (EXACT CANVA LIST)
+    // ========================================================
+    const reasons100 = [
+      { id: 1, en: "I love you because you make me genuinely happy.", vi: "Anh yêu em vì em luôn làm cho anh cảm thấy thực sự hạnh phúc." },
+      { id: 2, en: "I love the way you smile.", vi: "Anh yêu em vì cách em cười." },
+      { id: 3, en: "I love how your presence makes everything feel better.", vi: "Anh yêu em vì sự hiện diện của em khiến mọi thứ xung quanh trở nên tốt đẹp hơn." },
+      { id: 4, en: "I love how comfortable I am whenever I'm with you.", vi: "Anh yêu em vì anh cảm thấy vô cùng thoải mái và bình yên khi ở bên em." },
+      { id: 5, en: "I love the way you care about me.", vi: "Anh yêu em vì cái cách em luôn quan tâm cho anh" },
+      { id: 6, en: "I love how you always make me feel loved.", vi: "Anh yêu em vì em luôn khiến anh cảm nhận trọn vẹn tình yêu thương." },
+      { id: 7, en: "I love your little habits, even the ones you don't notice.", vi: "Anh yêu em vì những thói quen nhỏ xíu đáng yêu của em, ngay cả khi em không để ý." },
+      { id: 8, en: "I love listening to you talk about random things.", vi: "Anh yêu em vì anh thích lắng nghe em kể huyên thuyên về đủ thứ chuyện trên đời." },
+      { id: 9, en: "I love your laugh.", vi: "Anh yêu em vì tiếng cười trong trẻo, giòn tan của em." },
+      { id: 10, en: "I love how you can make me smile without even trying.", vi: "Anh yêu em vì em có thể làm anh mỉm cười một cách tự nhiên mà chẳng cần cố gắng." },
+      { id: 11, en: "I love how you understand me.", vi: "Anh yêu em vì em luôn thấu hiểu những suy nghĩ và cảm xúc của anh." },
+      { id: 12, en: "I love how patient you are with me.", vi: "Anh yêu em vì sự kiên nhẫn và dịu dàng em luôn dành cho anh." },
+      { id: 13, en: "I love how you remember the little things about me.", vi: "Anh yêu em vì em luôn ghi nhớ từng chi tiết nhỏ nhặt nhất về anh." },
+      { id: 14, en: "I love how you support me.", vi: "Anh yêu em vì em luôn ủng hộ anh hết mình." },
+      { id: 15, en: "I love how you believe in me.", vi: "Anh yêu em vì em luôn đặt niềm tin tuyệt đối vào anh." },
+      { id: 16, en: "I love how you make ordinary days feel special.", vi: "Anh yêu em vì em biến những ngày bình thường nhất thành những ngày thật đặc biệt." },
+      { id: 17, en: "I love how I can be myself around you.", vi: "Anh yêu em vì ở bên em, anh được là chính bản thân mình một cách tự nhiên nhất." },
+      { id: 18, en: "I love how safe I feel when I'm with you.", vi: "Anh yêu em vì em mang lại cho anh cảm giác an toàn" },
+      { id: 19, en: "I love your beautiful heart.", vi: "Anh yêu em vì trái tim nhân hậu, ấm áp của em." },
+      { id: 20, en: "I love how you always have a special place in my thoughts.", vi: "Anh yêu em vì em luôn chiếm một vị trí vô cùng đặc biệt trong tâm trí anh." },
+      { id: 21, en: "I love your voice.", vi: "Anh yêu em vì giọng nói ngọt ngào, êm dịu của em." },
+      { id: 22, en: "I love seeing your name on my notifications.", vi: "Anh yêu em vì cảm giác hạnh phúc ngập tràn mỗi khi thấy thông báo tin nhắn từ em." },
+      { id: 23, en: "I love every conversation we have.", vi: "Anh yêu em vì mỗi cuộc trò chuyện cùng em đều là những phút giây quý giá." },
+      { id: 24, en: "I love our random jokes.", vi: "Anh yêu em vì những câu đùa ngốc nghếch." },
+      { id: 25, en: "I love our late-night talks.", vi: "Anh yêu em vì những buổi tối hai đứa tâm sự thâu đêm suốt sáng." },
+      { id: 26, en: "I love our little arguments that somehow end with us laughing.", vi: "Anh yêu em vì những lần giận dỗi vu vơ nhưng rồi kết thúc bằng tiếng cười." },
+      { id: 27, en: "I love making memories with you.", vi: "Anh yêu em vì anh thích cùng em tạo nên thật nhiều kỷ niệm đẹp." },
+      { id: 28, en: "I love taking pictures with you.", vi: "Anh yêu em vì anh thích lưu giữ lại từng khoảnh khắc ngọt ngào bên em." },
+      { id: 29, en: "I love looking back at our old memories.", vi: "Anh yêu em vì mỗi khi ngắm lại những kỷ niệm cũ, lòng anh lại dâng tràn biết ơn." },
+      { id: 30, en: "I love how far we've come together.", vi: "Anh yêu em vì chặng đường đẹp đẽ mà hai đứa mình đã cùng nhau đi qua." },
+      { id: 31, en: "I love how you make me want to become a better person.", vi: "Anh yêu em vì em là nguồn động lực thôi thúc anh trở thành một người đàn ông tốt hơn." },
+      { id: 32, en: "I love how you motivate me without even realizing it.", vi: "Anh yêu em vì em truyền cảm hứng cho anh một cách vô thức và tự nhiên." },
+      { id: 33, en: "I love how you're always there when I need someone.", vi: "Anh yêu em vì em luôn ở bên cạnh mỗi khi anh cần một điểm tựa." },
+      { id: 34, en: "I love how you listen to me.", vi: "Anh yêu em vì em luôn kiên nhẫn lắng nghe anh giãi bày tâm sự." },
+      { id: 35, en: "I love how you make my problems feel a little lighter.", vi: "Anh yêu em vì có em, mọi gánh nặng và áp lực cuộc sống đều tan biến nhẹ bẫng." },
+      { id: 36, en: "I love how you celebrate my small victories.", vi: "Anh yêu em vì em luôn chia vui và tự hào về từng thành công nhỏ của anh." },
+      { id: 37, en: "I love how you care about my dreams.", vi: "Anh yêu em vì em luôn trân trọng và đồng hành cùng những ước mơ của anh." },
+      { id: 38, en: "I love how you let me dream about our future together.", vi: "Anh yêu em vì em cho anh niềm tin để cùng vẽ nên tương lai của hai đứa." },
+      { id: 39, en: "I love how you make me excited for tomorrow.", vi: "Anh yêu em vì có em, anh luôn háo hức đón chờ ngày mai tươi sáng." },
+      { id: 40, en: "I love knowing that I have you by my side.", vi: "Anh yêu em vì cảm giác an tâm tuyệt đối khi biết rằng anh luôn có em bên cạnh." },
+      { id: 41, en: "I love your kindness.", vi: "Anh yêu em vì sự tốt bụng và dịu dàng chân thành của em." },
+      { id: 42, en: "I love your softness.", vi: "Anh yêu em vì nét mềm mại, nhẹ nhàng và nữ tính của em." },
+      { id: 43, en: "I love your personality.", vi: "Anh yêu em vì tính cách đáng yêu, chân thật và cuốn hút của em." },
+      { id: 44, en: "I love your little reactions.", vi: "Anh yêu em vì những phản ứng nhỏ xíu bất ngờ cực kỳ dễ thương của em." },
+      { id: 45, en: "I love how you get excited about something.", vi: "Anh yêu em vì sự đáng yêu của em mỗi khi hào hứng với điều gì đó." },
+      { id: 46, en: "I love when you're being silly.", vi: "Anh yêu em vì những lúc em làm trò ngốc nghếch khiến anh bật cười." },
+      { id: 47, en: "I love when you're being clingy.", vi: "Anh yêu em vì những lúc em mè nheo, quấn quýt bên anh không rời." },
+      { id: 48, en: "I love how you randomly check on me.", vi: "Anh yêu em vì những tin nhắn hỏi han bất ngờ ấm áp của em giữa ngày bận rộn." },
+      { id: 49, en: "I love when you tell me you miss me.", vi: "Anh yêu em vì cảm giác xao xuyến mỗi khi em nói rằng em nhớ anh." },
+      { id: 50, en: "I love your version of you.", vi: "Anh yêu em vì anh yêu chính con người thật của em, trọn vẹn và duy nhất." },
+      { id: 51, en: "I love that you never have to pretend around me.", vi: "Anh yêu em vì em không bao giờ phải giả vờ hay che giấu cảm xúc trước mặt anh." },
+      { id: 52, en: "I love how honest you are with me.", vi: "Anh yêu em vì sự thẳng thắn, chân thành và tin tưởng tuyệt đối của em." },
+      { id: 53, en: "I love that we can talk about almost anything.", vi: "Anh yêu em vì hai đứa mình có thể cởi mở chia sẻ mọi điều trong cuộc sống." },
+      { id: 54, en: "I love that you're not just my girlfriend, but also my best friend.", vi: "Anh yêu em vì em không chỉ là người yêu, mà còn là người bạn tri kỷ tuyệt vời nhất của anh." },
+      { id: 55, en: "I love having someone like you to share my life with.", vi: "Anh yêu em vì anh may mắn có một người tuyệt vời như em để đồng hành suốt cuộc đời." },
+      { id: 56, en: "I love how you make me feel appreciated.", vi: "Anh yêu em vì em luôn biết ơn và trân trọng từng điều nhỏ bé anh làm." },
+      { id: 57, en: "I love how you make me feel important.", vi: "Anh yêu em vì em luôn khiến anh cảm thấy mình là người quan trọng đối với em." },
+      { id: 58, en: "I love how you remind me that I'm not alone.", vi: "Anh yêu em vì em luôn nhắc anh nhớ rằng trên đời này anh không bao giờ đơn độc." },
+      { id: 59, en: "I love how you always give me something to look forward to.", vi: "Anh yêu em vì em luôn cho anh những điều ngọt ngào để mong ngóng mỗi ngày." },
+      { id: 60, en: "I love how you make love feel simple.", vi: "Anh yêu em vì tình yêu bên em thật bình yên, nhẹ nhàng và giản dị." },
+      { id: 61, en: "I love every hug from you.", vi: "Anh yêu em vì mỗi lần quan tâm của em luôn xua tan mọi mệt mỏi." },
+      { id: 62, en: "I love holding your hand.", vi: "Anh yêu em vì cảm giác bình yên khi được ở bên cạnh em" },
+      { id: 63, en: "I love being close to you.", vi: "Anh yêu em vì anh chỉ muốn được ở thật gần bên em mãi thôi." },
+      { id: 64, en: "I love seeing you happy.", vi: "Anh yêu em vì nhìn thấy em hạnh phúc là niềm vui lớn nhất của đời anh." },
+      { id: 65, en: "I love making you laugh.", vi: "Anh yêu em vì anh thích là lý do mang lại tiếng cười cho em." },
+      { id: 66, en: "I love surprising you.", vi: "Anh yêu em vì anh thích nhìn thấy biểu cảm bất ngờ, ngạc nhiên đáng yêu của em." },
+      { id: 67, en: "I love doing little things for you.", vi: "Anh yêu em vì anh muốn chăm sóc cho em từ những điều nhỏ nhặt nhất." },
+      { id: 68, en: "I love how thoughtful you are.", vi: "Anh yêu em vì sự chu đáo, tinh tế và biết quan tâm đến người khác của em." },
+      { id: 69, en: "I love the warmth of your embrace.", vi: "Anh yêu em vì hơi ấm ngọt ngào trong vòng tay em." },
+      { id: 70, en: "I love being one of the reasons you smile.", vi: "Anh yêu em vì anh hạnh phúc khi là một trong những lý do khiến em mỉm cười." },
+      { id: 71, en: "I love the way you look at me.", vi: "Anh yêu em vì ánh nhìn dịu dàng, ấm áp đầy tình cảm em dành cho anh." },
+      { id: 72, en: "I love your beautiful eyes.", vi: "Anh yêu em vì đôi mắt long lanh như chứa cả bầu trời sao của em." },
+      { id: 73, en: "I love your smile even more when you're genuinely happy.", vi: "Anh yêu em vì nụ cười của em lúc thật lòng hạnh phúc là điều đẹp đẽ nhất trần đời." },
+      { id: 74, en: "I love how beautiful you are, inside and out.", vi: "Anh yêu em vì vẻ đẹp rạng ngời cả về tâm hồn lẫn diện mạo của em." },
+      { id: 75, en: "I love every little detail about you.", vi: "Anh yêu em vì anh yêu từng chi tiết nhỏ bé nhất thuộc về em." },
+      { id: 76, en: "I love you even on your bad days.", vi: "Anh yêu em vì ngay cả những ngày tồi tệ nhất, anh vẫn yêu em tha thiết." },
+      { id: 77, en: "I love you when you're happy.", vi: "Anh yêu em vì anh yêu em khi em ngập tràn niềm vui." },
+      { id: 78, en: "I love you when you're sad.", vi: "Anh yêu em vì anh muốn ở bên dỗ dành mỗi khi em buồn." },
+      { id: 79, en: "I love you when you're being stubborn.", vi: "Anh yêu em vì cả những lúc em bướng bỉnh, khó chiều anh vẫn thương em vô cùng." },
+      { id: 80, en: "I love you exactly as you are.", vi: "Anh yêu em vì anh yêu em trọn vẹn bằng chính con người thật của em." },
+      { id: 81, en: "I love the memories we've already made.", vi: "Anh yêu em vì anh trân quý những kỷ niệm đẹp đẽ hai đứa mình đã cùng tạo nên." },
+      { id: 82, en: "I love the memories we haven't made yet.", vi: "Anh yêu em vì anh mong chờ những kỷ niệm tuyệt vời phía trước ta sẽ cùng trải nghiệm." },
+      { id: 83, en: "I love imagining all the places we'll go together.", vi: "Anh yêu em vì anh thích tưởng tượng về tất cả những vùng đất hai đứa sẽ cùng đặt chân tới." },
+      { id: 84, en: "I love dreaming about all the things we'll experience together.", vi: "Anh yêu em vì anh muốn cùng em khám phá mọi điều tươi đẹp của thế giới này." },
+      { id: 85, en: "I love knowing that we still have so much time to grow together.", vi: "Anh yêu em vì anh biết ta còn cả một chặng đường dài phía trước để cùng nhau trưởng thành." },
+      { id: 86, en: "I love that our story is still being written.", vi: "Anh yêu em vì câu chuyện tình yêu của hai đứa mình vẫn đang tiếp diễn từng ngày." },
+      { id: 87, en: "I love choosing you every single day.", vi: "Anh yêu em vì mỗi sớm mai thức dậy, anh đều chọn yêu em nhiều hơn." },
+      { id: 88, en: "I love getting to call you mine.", vi: "Anh yêu em vì anh tự hào và hạnh phúc khi được gọi em là của riêng anh." },
+      { id: 89, en: "I love being loved by you.", vi: "Anh yêu em vì anh biết ơn khi được một cô gái tuyệt vời như em yêu thương." },
+      { id: 90, en: "I love loving you.", vi: "Anh yêu em vì yêu em là điều tuyệt vời nhất từng xảy đến trong đời anh." },
+      { id: 91, en: "I love the person I become when I'm with you.", vi: "Anh yêu em vì anh yêu phiên bản tốt đẹp hơn của chính mình mỗi khi ở bên em." },
+      { id: 92, en: "I love how you bring out the softer side of me.", vi: "Anh yêu em vì em luôn khơi dậy phần dịu dàng và ấm áp nhất trong con người anh." },
+      { id: 93, en: "I love how you make my world feel a little brighter.", vi: "Anh yêu em vì em thắp sáng thế giới của anh bằng tất cả sự rực rỡ." },
+      { id: 94, en: "I love how you turned so many ordinary moments into memories.", vi: "Anh yêu em vì em biến những điều bình dị thành những ký ức không thể nào quên." },
+      { id: 95, en: "I love how grateful I feel to have you in my life.", vi: "Anh yêu em vì anh luôn cảm thấy vô cùng may mắn và biết ơn khi có em trong đời." },
+      { id: 96, en: "I love how you inspire me every single day.", vi: "Anh yêu em vì em là nguồn cảm hứng bất tận để anh cố gắng không ngừng nghỉ." },
+      { id: 97, en: "I love how our love keeps growing stronger.", vi: "Anh yêu em vì tình cảm của hai đứa mình ngày càng bền chặt và sâu sắc qua năm tháng." },
+      { id: 98, en: "I love that my heart chose you.", vi: "Anh yêu em vì trái tim anh đã lựa chọn em — lựa chọn đúng đắn nhất đời anh." },
+      { id: 99, en: "I love you more than words could ever explain.", vi: "Anh yêu em vì không ngôn từ nào có thể diễn tả hết tình yêu anh dành cho em." },
+      { id: 100, en: "I love you, unconditionally, endlessly, and forever. ❤️", vi: "Anh yêu em, vì đơn giản em là Quỳnh Anh. ❤️" }
+    ];
+
+    // ========================================================
+    // SEQUENTIAL REVEAL ENGINE FOR 100 REASONS
+    // ========================================================
+    let currentRevealIdx = 0; // 0 to 100
+    let isRevealPlaying = false;
+    let revealTimer = null;
+    let revealSpeedMs = 80; // 1.5x speed (80ms interval)
+    let heartedReasonsSet = new Set();
+
+    try {
+      const savedHearts = localStorage.getItem('luxury_birthday_hearted_reasons');
+      if (savedHearts) heartedReasonsSet = new Set(JSON.parse(savedHearts));
+    } catch(e) {}
+
+    function startSequentialReveal() {
+      if (isRevealPlaying) return;
+      if (currentRevealIdx >= reasons100.length) {
+        restartSequentialReveal();
+        return;
+      }
+      isRevealPlaying = true;
+      updateRevealControlsUI();
+      scheduleNextReason();
+    }
+
+    function scheduleNextReason() {
+      if (!isRevealPlaying) return;
+      revealTimer = setTimeout(() => {
+        if (!isRevealPlaying) return;
+        if (currentRevealIdx < reasons100.length) {
+          revealSingleReason(currentRevealIdx);
+          currentRevealIdx++;
+          updateRevealProgressUI();
+          scheduleNextReason();
+        } else {
+          isRevealPlaying = false;
+          updateRevealControlsUI();
+          onAllReasonsFinished();
+        }
+      }, revealSpeedMs);
+    }
+
+    function pauseSequentialReveal() {
+      isRevealPlaying = false;
+      if (revealTimer) clearTimeout(revealTimer);
+      revealTimer = null;
+      updateRevealControlsUI();
+    }
+
+    function togglePauseResumeReveal() {
+      if (isRevealPlaying) {
+        pauseSequentialReveal();
+      } else {
+        if (currentRevealIdx >= reasons100.length) {
+          restartSequentialReveal();
+        } else {
+          startSequentialReveal();
+        }
+      }
+    }
+
+    function cycleRevealSpeed() {
+      currentSpeedIdx = (currentSpeedIdx + 1) % speedOptions.length;
+      revealSpeedMs = speedOptions[currentSpeedIdx].ms;
+      const speedLabel = document.getElementById('speed-label');
+      if (speedLabel) speedLabel.textContent = speedOptions[currentSpeedIdx].label;
+    }
+
+    function toggleReasonLanguage() {
+      currentLang = currentLang === 'en' ? 'vi' : 'en';
+      const flagEl = document.getElementById('lang-flag');
+      const labelEl = document.getElementById('lang-label');
+      if (flagEl && labelEl) {
+        if (currentLang === 'en') {
+          flagEl.textContent = '🇻🇳';
+          labelEl.textContent = 'Tiếng Việt';
+        } else {
+          flagEl.textContent = '🇺🇸';
+          labelEl.textContent = 'English';
+        }
+      }
+
+      // Re-render visible reasons in the container with new language
+      const container = document.getElementById('reasons-paper-flow');
+      if (!container) return;
+      const count = container.children.length;
+      container.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        if (reasons100[i]) {
+          container.appendChild(createReasonRowElement(reasons100[i], false));
+        }
+      }
+    }
+
+    function revealSingleReason(index, animate = true) {
+      const container = document.getElementById('reasons-paper-flow');
+      if (!container) return;
+      const r = reasons100[index];
+      if (!r) return;
+
+      if (document.getElementById('reason-row-' + r.id)) return;
+
+      const row = createReasonRowElement(r, animate);
+      container.appendChild(row);
+
+      if (animate) {
+        // Smoothly scroll window down to follow newly revealed reasons on the main page
+        const rect = row.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight - 80) {
+          window.scrollBy({ top: rect.bottom - (window.innerHeight - 100), behavior: 'smooth' });
+        }
+      }
+    }
+
+    function createReasonRowElement(r, animate = false) {
+      const div = document.createElement('div');
+      div.id = 'reason-row-' + r.id;
+      div.className = 'reason-row flex items-start gap-2 py-1.5 px-2 rounded-xl transition-all duration-200 hover:bg-rose-50/70 cursor-pointer select-none group ' + (animate ? 'reason-entering' : '');
+      div.onclick = () => onReasonRowClick(r.id);
+
+      const textToShow = r.vi;
+      const isHearted = heartedReasonsSet.has(r.id);
+
+      div.innerHTML = (
+        '<span class="reason-num font-bold text-zinc-900 text-sm sm:text-base shrink-0 font-serif w-6 sm:w-7 text-right select-none">' + r.id + '.</span>' +
+        '<p class="reason-text font-cute text-sm sm:text-[15px] text-zinc-700 leading-relaxed group-hover:text-zinc-900 flex-1">' +
+          textToShow +
+        '</p>' +
+        '<button onclick="event.stopPropagation(); toggleHeartReason(' + r.id + ')" class="p-1 shrink-0 text-xs sm:text-sm text-rose-400 hover:text-rose-600 transition-transform active:scale-125" title="Thả tim">' +
+          '<span id="heart-icon-' + r.id + '">' + (isHearted ? '💖' : '🤍') + '</span>' +
+        '</button>'
+      );
+      return div;
+    }
+
+    function revealAllReasonsInstantly() {
+      pauseSequentialReveal();
+      const container = document.getElementById('reasons-paper-flow');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 0; i < reasons100.length; i++) {
+        container.appendChild(createReasonRowElement(reasons100[i], false));
+      }
+      currentRevealIdx = reasons100.length;
+      updateRevealProgressUI();
+      updateRevealControlsUI();
+      onAllReasonsFinished();
+    }
+
+    function restartSequentialReveal() {
+      pauseSequentialReveal();
+      const container = document.getElementById('reasons-paper-flow');
+      const finishedBanner = document.getElementById('reasons-completed-banner');
+      if (container) container.innerHTML = '';
+      if (finishedBanner) finishedBanner.classList.add('hidden');
+      currentRevealIdx = 0;
+      updateRevealProgressUI();
+      startSequentialReveal();
+    }
+
+    function updateRevealProgressUI() {
+      const countEl = document.getElementById('reveal-count-display');
+      const barEl = document.getElementById('reveal-progress-bar');
+      const pct = Math.min(100, Math.round((currentRevealIdx / reasons100.length) * 100));
+      if (countEl) countEl.textContent = currentRevealIdx;
+      if (barEl) barEl.style.width = pct + '%';
+    }
+
+    function updateRevealControlsUI() {
+      const btnIcon = document.getElementById('btn-toggle-reveal-icon');
+      const btnText = document.getElementById('btn-toggle-reveal-text');
+      const pulseDot = document.getElementById('reveal-pulse-dot');
+      if (btnIcon && btnText) {
+        if (isRevealPlaying) {
+          btnIcon.textContent = '⏸️';
+          btnText.textContent = 'Tạm dừng';
+          if (pulseDot) pulseDot.classList.add('animate-ping');
+        } else {
+          btnIcon.textContent = '▶️';
+          btnText.textContent = currentRevealIdx >= reasons100.length ? 'Phát lại' : 'Tiếp tục';
+          if (pulseDot) pulseDot.classList.remove('animate-ping');
+        }
+      }
+    }
+
+    function onAllReasonsFinished() {
+      const banner = document.getElementById('reasons-completed-banner');
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      triggerGiftConfetti();
+    }
+
+    function onReasonRowClick(id) {
+      toggleHeartReason(id);
+    }
+
+    function toggleHeartReason(id) {
+      if (heartedReasonsSet.has(id)) {
+        heartedReasonsSet.delete(id);
+      } else {
+        heartedReasonsSet.add(id);
+        playChime(659.25, 0.25, 0.15);
+        spawnFloatingHeart(id);
+      }
+      try {
+        localStorage.setItem('luxury_birthday_hearted_reasons', JSON.stringify([...heartedReasonsSet]));
+      } catch(e) {}
+      const icon = document.getElementById('heart-icon-' + id);
+      if (icon) icon.textContent = heartedReasonsSet.has(id) ? '💖' : '🤍';
+    }
+
+    function spawnFloatingHeart(id) {
+      const row = document.getElementById('reason-row-' + id);
+      if (!row) return;
+      const rect = row.getBoundingClientRect();
+      const heart = document.createElement('div');
+      heart.textContent = '💖';
+      heart.style.position = 'fixed';
+      heart.style.left = (rect.right - 40) + 'px';
+      heart.style.top = (rect.top + 8) + 'px';
+      heart.style.fontSize = '20px';
+      heart.style.pointerEvents = 'none';
+      heart.style.zIndex = '99999';
+      heart.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.3, 1)';
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.style.transform = 'translateY(-45px) scale(1.5)';
+        heart.style.opacity = '0';
+      }, 20);
+      setTimeout(() => heart.remove(), 850);
+    }
+
+    // Interactive Box Opening with Vanishing Animation & Sequential Reveal Trigger
+    function openGiftBox() {
+      if (isBoxOpened) {
+        triggerGiftConfetti();
+        return;
+      }
+      isBoxOpened = true;
+
+      // Confetti burst
+      triggerGiftConfetti();
+
+      // Lid animation
+      const box = document.getElementById('gift-box-interactive');
+      const hint = document.getElementById('gift-click-hint');
+      const unboxingContainer = document.getElementById('unboxing-container');
+      if (box) box.classList.add('gift-opened');
+      if (hint) {
+        hint.innerHTML = ' Đang mở...  💖';
+        hint.classList.replace('bg-zinc-800', 'bg-rose-600');
+      }
+
+      // Make gift box disappear smoothly after opening, revealing 100 reasons
+      setTimeout(() => {
+        if (unboxingContainer) {
+          unboxingContainer.style.transition = 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+          unboxingContainer.style.opacity = '0';
+          unboxingContainer.style.transform = 'scale(0.8) translateY(-25px)';
+          unboxingContainer.style.pointerEvents = 'none';
+          setTimeout(() => {
+            unboxingContainer.style.display = 'none';
+          }, 600);
+        }
+
+        // Reveal contents smoothly and begin sequential reveal
+        const treasures = document.getElementById('revealed-treasures');
+        if (treasures) {
+          treasures.classList.remove('hidden');
+          setTimeout(() => {
+            treasures.classList.remove('opacity-0', 'translate-y-8');
+            treasures.classList.add('opacity-100', 'translate-y-0');
+            treasures.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Auto play background music 'Để Dành Cho Em' on unboxing
+            if (audioElement && audioElement.paused) {
+              audioElement.play().then(() => {
+                isMusicPlaying = true;
+                updateMusicUI();
+              }).catch(err => console.log('Audio autoplay note:', err));
+            }
+            // START SEQUENTIAL REVEAL OF 100 REASONS
+            startSequentialReveal();
+          }, 150);
+        }
+      }, 750);
+    }
+
+    function resetGiftBox() {
+      isBoxOpened = false;
+      pauseSequentialReveal();
+      if (audioElement && !audioElement.paused) {
+        audioElement.pause();
+        isMusicPlaying = false;
+        updateMusicUI();
+      }
+      const unboxingContainer = document.getElementById('unboxing-container');
+      const box = document.getElementById('gift-box-interactive');
+      const hint = document.getElementById('gift-click-hint');
+      const treasures = document.getElementById('revealed-treasures');
+
+      if (treasures) {
+        treasures.classList.add('opacity-0', 'translate-y-8');
+        setTimeout(() => {
+          treasures.classList.add('hidden');
+        }, 500);
+      }
+
+      if (unboxingContainer) {
+        unboxingContainer.style.display = 'block';
+        setTimeout(() => {
+          unboxingContainer.style.opacity = '1';
+          unboxingContainer.style.transform = 'scale(1) translateY(0)';
+          unboxingContainer.style.pointerEvents = 'auto';
+          if (box) box.classList.remove('gift-opened');
+          if (hint) {
+            hint.innerHTML = '<span class="animate-bounce">👉</span> Chạm vào hộp quà để mở nè! 🎀';
+            hint.classList.replace('bg-rose-600', 'bg-zinc-800');
+          }
+          unboxingContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50);
+      }
+    }
+
+    // Confetti celebration
+    function triggerGiftConfetti() {
+      if (typeof confetti !== 'function') return;
+
+      confetti({
+        particleCount: 80,
+        spread: 90,
+        origin: { y: 0.5 },
+        colors: ['#f43f5e', '#fbbf24', '#38bdf8', '#a855f7', '#10b981', '#ffffff'],
+        scalar: 1.2
+      });
+
+      setTimeout(() => {
+        confetti({
+          particleCount: 50,
+          angle: 60,
+          spread: 70,
+          origin: { x: 0, y: 0.65 },
+          colors: ['#fbbf24', '#f43f5e', '#ffffff']
+        });
+        confetti({
+          particleCount: 50,
+          angle: 120,
+          spread: 70,
+          origin: { x: 1, y: 0.65 },
+          colors: ['#fbbf24', '#f43f5e', '#ffffff']
+        });
+      }, 250);
+    }
+
+    // Auto-fire celebratory confetti on entry & initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      loadRecipientName();
+      renderDrawerPlaylist();
+      tryPlayBackgroundMusic();
+      setTimeout(triggerGiftConfetti, 500);
+    });
+    window.addEventListener('load', () => {
+      tryPlayBackgroundMusic();
+    });
+  </script>
+</body>
+</html>
